@@ -1,0 +1,797 @@
+
+/* =================================
+   01. Design Tokens 全站設計變數
+================================= */
+
+:root {
+    --color-background: #FAF8F4;
+    --color-secondary: #EAE3F5;
+    --color-accent: #C2AFDD;
+    --color-primary: #74608F;
+    --color-text: #332D40;
+    --color-muted: #716979;
+    --color-border: #DED6E6;
+
+    --font-body: "PingFang TC", "Noto Sans TC",
+                 "Microsoft JhengHei", sans-serif;
+
+    --font-heading: Georgia, "Times New Roman", serif;
+
+    --container-width: 1120px;
+}
+
+
+/* =================================
+   02. Reset 基礎樣式重設
+================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+a:hover {
+    color: var(--color-text);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+::selection {
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+}
+
+
+/* =================================
+   03. Typography 字體與文字層次
+================================= */
+
+h1,
+h2,
+h3 {
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    margin-bottom: 32px;
+}
+
+h2 span {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    margin-top: 8px;
+}
+
+h3 {
+    font-size: 1.3rem;
+}
+
+p {
+    line-height: 1.8;
+}
+
+
+/* =================================
+   04. Layout 全站容器與留白
+================================= */
+
+main {
+    width: min(90%, var(--container-width));
+    margin: 0 auto;
+}
+
+.section {
+    padding: 80px 0;
+    border-top: 1px solid var(--color-border);
+}
+
+section,
+footer {
+    scroll-margin-top: 100px;
+}
+
+
+/* =================================
+   05. Image 基礎圖片尺寸
+================================= */
+
+.hero-photo {
+    max-width: 360px;
+}
+
+.project-image {
+    max-width: 480px;
+}
+
+
+/* =================================
+   06. Accessibility 無障礙設定
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =================================
+   07. Navigation 導覽列
+================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.navbar {
+    width: min(90%, var(--container-width));
+    margin: 0 auto;
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--color-text);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 1px;
+    background-color: var(--color-primary);
+    transition: width 0.25s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: var(--color-primary);
+}
+
+
+/* =================================
+   08. Hero 首頁構圖
+================================= */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: clamp(32px, 6vw, 80px);
+    padding: 90px 0;
+    min-height: 75vh;
+}
+
+.hero-content {
+    min-width: 0;
+}
+
+.eyebrow {
+    color: var(--color-primary);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4.5vw, 3.8rem);
+    font-weight: 400;
+    color: var(--color-primary);
+    margin-top: 8px;
+}
+
+.education {
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+}
+
+.introduction {
+    color: var(--color-muted);
+    max-width: 520px;
+    line-height: 2;
+}
+
+.hero-photo {
+    width: 100%;
+    max-width: 420px;
+    justify-self: end;
+}
+
+.hero-photo img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.hero-links a:first-child {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 12px 24px;
+    transition: background-color 0.25s ease;
+}
+
+.hero-links a:first-child:hover {
+    background-color: var(--color-text);
+}
+
+.hero-links a:last-child {
+    border-bottom: 1px solid var(--color-accent);
+    padding: 4px 0;
+}
+
+/* =================================
+   09. Journey 經歷時間軸
+================================= */
+
+.timeline {
+    max-width: 900px;
+    margin: 48px auto 0;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    column-gap: 40px;
+    position: relative;
+    padding-bottom: 48px;
+}
+
+/* 左側階段名稱 */
+
+.timeline-item .period {
+    grid-column: 1;
+    grid-row: 1;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+}
+
+.timeline-item h3 {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    font-size: 1.35rem;
+}
+
+/* 右側經歷內容 */
+
+.timeline-item ul {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    list-style: none;
+    padding-left: 32px;
+}
+
+.timeline-item li {
+    color: var(--color-muted);
+    padding: 6px 0;
+    line-height: 1.8;
+    transition: color 0.25s ease,
+                transform 0.25s ease;
+}
+
+.timeline-item li:hover {
+    color: var(--color-primary);
+    transform: translateX(4px);
+}
+
+/* 時間軸垂直線 */
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: 260px;
+    top: 10px;
+    bottom: -10px;
+    width: 1px;
+    background-color: var(--color-accent);
+}
+
+/* 時間軸圓形節點 */
+
+.timeline-item::after {
+    content: "";
+    position: absolute;
+    left: 260px;
+    top: 10px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    transform: translateX(-50%);
+}
+
+/* 最後一段經歷 */
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-item:last-child::before {
+    bottom: 0;
+}
+
+/* =================================
+   10. Projects 專案作品集
+================================= */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 32px;
+    margin-top: 48px;
+}
+
+.project-card {
+    min-width: 0;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 28px;
+}
+
+/* 第一件作品使用較大的展示版面 */
+
+.project-card:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+/* 作品圖片 */
+
+.project-image {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 16 / 10;
+    background-color: var(--color-secondary);
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.025);
+}
+
+/* 計算機與 Java 截圖保留完整畫面 */
+
+.project-card:nth-child(1) .project-image img,
+.project-card:nth-child(2) .project-image img {
+    padding: 16px;
+}
+
+/* MV 劇照 */
+
+.project-card:nth-child(3) .project-image img {
+    object-fit: cover;
+}
+
+.project-image a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* MV 播放圖示 */
+
+.project-image a::after {
+    content: "▶";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background-color: rgba(51, 45, 64, 0.8);
+    color: white;
+    font-size: 1.1rem;
+    transition: background-color 0.25s ease;
+    pointer-events: none;
+}
+
+.project-image a:hover::after {
+    background-color: var(--color-primary);
+}
+
+
+/* 作品介紹文字 */
+
+.project-content {
+    padding-top: 24px;
+}
+
+.project-card:first-child .project-content {
+    padding-top: 0;
+}
+
+.project-category {
+    font-size: 0.8rem;
+    color: var(--color-primary);
+    margin-bottom: 12px;
+}
+
+.project-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+}
+
+.project-card:first-child h3 {
+    font-size: 1.9rem;
+}
+
+.project-content > p {
+    color: var(--color-muted);
+    margin-bottom: 14px;
+}
+
+.project-content .project-role {
+    color: var(--color-text);
+    font-size: 0.9rem;
+}
+
+.project-content .project-tech {
+    font-size: 0.8rem;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+}
+
+.project-content > a {
+    display: inline-block;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--color-accent);
+    padding-bottom: 4px;
+}
+
+.project-content > a::after {
+    content: " ↗";
+}
+
+
+/* =================================
+   11. Contact 聯絡資訊
+================================= */
+
+.site-footer {
+    background-color: var(--color-secondary);
+    padding: 64px max(5%, calc((100% - var(--container-width)) / 2));
+    margin-top: 40px;
+}
+
+.site-footer h2 {
+    margin-bottom: 24px;
+}
+
+.site-footer > p {
+    color: var(--color-muted);
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    margin-top: 24px;
+}
+
+.contact-links a {
+    border-bottom: 1px solid var(--color-accent);
+    padding-bottom: 4px;
+    overflow-wrap: anywhere;
+}
+
+.copyright {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-accent);
+    font-size: 0.8rem;
+}
+
+/* =================================
+   12. Responsive 響應式設計
+================================= */
+
+/* 平板及較小的螢幕 */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        gap: 16px;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .hero {
+        gap: 32px;
+        padding: 64px 0;
+        min-height: auto;
+    }
+
+    .section {
+        padding: 64px 0;
+    }
+
+    .timeline-item {
+        grid-template-columns: 160px 1fr;
+        column-gap: 24px;
+    }
+
+    .timeline-item::before,
+    .timeline-item::after {
+        left: 184px;
+    }
+
+    .project-card:first-child {
+        gap: 24px;
+    }
+
+    .project-grid {
+        gap: 32px 24px;
+    }
+}
+
+
+/* 手機版 */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    main {
+        width: 90%;
+    }
+
+    /* 導覽列 */
+
+    .navbar {
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 0;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 14px;
+    }
+
+    .nav-links a {
+        font-size: 0.8rem;
+    }
+
+    section,
+    footer {
+        scroll-margin-top: 150px;
+    }
+
+    /* 首頁 */
+
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        padding: 48px 0;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero h1 span {
+        font-size: 2.2rem;
+    }
+
+    .education {
+        font-size: 0.85rem;
+    }
+
+    .hero-photo {
+        justify-self: center;
+        max-width: 360px;
+    }
+
+    .hero-photo img {
+        aspect-ratio: 4 / 5;
+    }
+
+    .hero-links {
+        gap: 20px;
+    }
+
+    /* 區塊留白 */
+
+    .section {
+        padding: 48px 0;
+    }
+
+    h2 {
+        margin-bottom: 24px;
+    }
+
+    /* 經歷時間軸 */
+
+    .timeline {
+        margin-top: 32px;
+    }
+
+    .timeline-item {
+        display: block;
+        padding-left: 28px;
+        padding-bottom: 36px;
+    }
+
+    .timeline-item::before,
+    .timeline-item::after {
+        left: 5px;
+    }
+
+    .timeline-item h3 {
+        margin-bottom: 12px;
+    }
+
+    .timeline-item ul {
+        padding-left: 0;
+    }
+
+    /* 作品集 */
+
+    .project-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        margin-top: 32px;
+    }
+
+    .project-card:first-child {
+        display: block;
+        padding-bottom: 28px;
+    }
+
+    .project-card:first-child .project-content {
+        padding-top: 24px;
+    }
+
+    .project-card:first-child h3 {
+        font-size: 1.5rem;
+    }
+
+    .project-image {
+        aspect-ratio: 16 / 10;
+    }
+
+    /* 聯絡資訊 */
+
+    .site-footer {
+        padding: 48px 5%;
+        margin-top: 16px;
+    }
+
+    .contact-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .copyright {
+        margin-top: 32px;
+    }
+}
+
+
+/* =================================
+   13. Touch 觸控裝置互動調整
+================================= */
+
+@media (hover: none) {
+
+    .project-card:hover .project-image img {
+        transform: none;
+    }
+
+    .timeline-item li:hover {
+        transform: none;
+    }
+}
