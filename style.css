@@ -871,3 +871,100 @@ footer {
     opacity: 1;
     visibility: visible;
 }
+
+/* =================================
+   15. Skills - Version A
+   技能進度條
+================================= */
+
+.skills-intro {
+    color: #716979;
+    margin-bottom: 32px;
+    font-size: 0.95rem;
+}
+
+/* 技能區塊排列 */
+
+.skills-progress {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+    row-gap: 28px;
+}
+
+/* 單項技能 */
+
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* 技能名稱與熟悉程度 */
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-info span:first-child {
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.skill-info span:last-child {
+    font-size: 0.8rem;
+    color: #716979;
+}
+
+/* 進度條底部軌道 */
+
+.skill-track {
+    width: 100%;
+    height: 6px;
+    background-color: #EAE3F5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* 進度條填充 */
+
+.skill-fill {
+    height: 100%;
+    background-color: var(--color-primary);
+    border-radius: 20px;
+}
+
+/* 定性熟悉程度 */
+
+.skill-fill.learning {
+    width: 45%;
+}
+
+.skill-fill.independent {
+    width: 85%;
+}
+
+/* 自我評估說明 */
+
+.skills-note {
+    margin-top: 28px;
+    font-size: 0.8rem;
+    color: #716979;
+}
+
+/* 手機版 */
+
+@media (max-width: 600px) {
+    .skills-progress {
+        grid-template-columns: 1fr;
+        row-gap: 24px;
+    }
+
+    .skills-intro {
+        margin-bottom: 24px;
+    }
+}
