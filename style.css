@@ -871,3 +871,107 @@ footer {
     opacity: 1;
     visibility: visible;
 }
+
+/* =================================
+   15. Skills - Version B
+   技能標籤雲
+================================= */
+
+.skills-intro {
+    color: #716979;
+    margin-bottom: 32px;
+    font-size: 0.95rem;
+}
+
+/* 技能分組 */
+
+.skills-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.skill-group + .skill-group {
+    padding-top: 28px;
+    border-top: 1px solid #DED6E6;
+}
+
+/* 分組標題 */
+
+.skill-group-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.skill-group-heading h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.skill-group-heading span {
+    font-size: 0.8rem;
+    color: #716979;
+}
+
+/* 標籤排列 */
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* 標籤基本外觀 */
+
+.tag-list li {
+    padding: 10px 16px;
+    border-radius: 4px;
+
+    font-size: 0.95rem;
+    line-height: 1.5;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* 學習中 */
+
+.tag-list.learning li {
+    background-color: #EAE3F5;
+    color: #514365;
+}
+
+/* 可獨立操作 */
+
+.tag-list.independent li {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+/* 手機版 */
+
+@media (max-width: 600px) {
+    .skills-intro {
+        margin-bottom: 24px;
+    }
+
+    .skills-tags {
+        gap: 24px;
+    }
+
+    .tag-list {
+        gap: 8px;
+    }
+
+    .tag-list li {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+}
